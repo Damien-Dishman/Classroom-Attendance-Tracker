@@ -141,10 +141,14 @@ def qr_generate():
 @attendance_bp.route('/todays_sessions')
 @role_required('teacher')
 def todays_sessions():
-    return render_template('todays_sessions.html')
+    return render_template('todays_session.html')
 
-@attendance_bp.route('/view_attendance>')
-@role_required('teacher')
+@attendance_bp.route('/view_attendance')
+@login_required
+def pick_attendance_class():
+    return redirect(url_for('attendance.view_classes'))
+
+@attendance_bp.route('/view_attendance/<int:classid>')
+@login_required
 def view_attendance(classid):
-    return render_template('view_attendance.html')
-
+    return render_template('view_attendance_table.html', classid=classid)

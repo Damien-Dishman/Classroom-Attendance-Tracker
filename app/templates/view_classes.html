@@ -12,9 +12,16 @@
             <ul class="class-list">
                 {% for c in classes %}
                     <li class="class-item">
-                        {{ c.class_name }} ({{ c.class_section }})
+                         {{ c.class_name }} ({{ c.class_section }})
+
                         <a href="{{ url_for('r4.list_students', class_id=c.id) }}">Roster (R4)</a>
-                   </li>
+
+                        <form action="{{ url_for('attendance.view_attendance', classid=c.id) }}" method="get">
+                            <button class="view-attendance" type="submit">
+                                 View Attendance Table
+                            </button>
+                        </form>
+                    </li>
                 {% endfor %}
             </ul>
         </div>
